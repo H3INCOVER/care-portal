@@ -1,0 +1,21 @@
+{
+  "source": "data/facilities.csv",
+  "source_sha256": "c85625108644576a9b7bbedc1cff486ee7e76229fc404c7b9c32c09bae2d6ba2",
+  "extracted_on": "2026-12-05",
+  "criteria": {
+    "prefecture": "福岡県",
+    "city": "福岡市",
+    "ward": "早良区"
+  },
+  "source_rows": 3040,
+  "extracted_rows": 170,
+  "published": {
+    "true": 170
+  },
+  "types": {
+    "訪問介護": 69,
+    "居宅介護支援": 60,
+    "通所介護": 41
+  },
+  "note": "正式マスターの値をそのまま抽出。公的資料との再照合は今回実施していません。"
+}
