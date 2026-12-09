@@ -1,4 +1,5 @@
 /dist/
+/dist-production/
 __pycache__/
 config.local.*
 .env*

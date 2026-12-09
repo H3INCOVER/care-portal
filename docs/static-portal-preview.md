@@ -68,4 +68,40 @@ ZIP内に外側のサイトフォルダはない。ConoHaが管理する `.htacc
 
 PHP・MySQL・独自認証・SSHは不要。自動配備は構築していない。今後も再生成したZIPを標準ファイルマネージャーで一括配備できる。HTMLのnoindexとrobots.txtのDisallowは検証用であり、非公開保護そのものはConoHa標準アクセス制限が担う。
 
-本番公開・全国対応は未実施。公式サイト、INFO、本番DNS、正式マスターは今回の記録・保存作業で変更しない。
+2026-12-07時点では本番公開・全国対応は未実施。公式サイト、INFO、本番DNS、正式マスターは記録・保存作業で変更しない。
+
+## 2026-12-09 本番公開
+
+本番URL: https://portal.h3incover.com/
+
+ユーザーが本番公開成功を報告。SSLの有効化とシークレットウィンドウでの正常なトップページ表示はユーザー確認済み。掲載範囲は早良区170施設のまま。3,040件への拡張は公開後の別作業とする。
+
+### 本番公開用成果物と手順
+
+1. 既存の静的版から次のコマンドで本番ZIPを生成する。
+
+   ```powershell
+   python scratch/h3-portal-static/build.py --production
+   ```
+
+2. 出力は `scratch/h3-portal-static/dist-production/` と `scratch/h3-portal-static/portal-site-production.zip`。検証用の `dist/`・`portal-site.zip` は保持する。
+3. 公開用は通常HTMLの `noindex,nofollow` を除去し、404.htmlは維持する。robots.txtは `User-agent: *` と `Allow: /`。その他の内容は検証用ZIPと一致することを作成時に確認済み。
+4. 手動配備先は `/public_html/portal.h3incover.com/`。ファイルマネージャーでZIPをアップロードし、index.htmlとassets・facilities等がドメイン直下になるよう展開する。既存ファイルの削除や無関係なファイルの上書きは行わない。
+5. portalのDNS・SSLを手動で設定し、認証なしでHTTPS表示できることを確認する。検証用のアクセス制限を本番へコピーしない。公式サイト・INFOの設定は対象外。
+
+上記は案内した配備手順。実際のDNSレコード値や管理画面の操作履歴は取得していない。今回CodexによるConoHa操作、DNS変更、再配備は行っていない。
+
+本番ZIP SHA-256: `ae2013a5d3b1e3c0d5e1939afa030c0e33f1582ce1062342521c93d72e1849a7`
+
+### Codexによる本番確認結果（2026-12-09）
+
+- HTTPSのトップ・施設一覧が認証なしでHTTP 200。
+- ブラウザで一覧170件、初期表示1–12件、2ページ目13–24件を確認。
+- 地域「福岡市早良区」＋種別「訪問介護」で69件。さらに「ももの木」で1件。
+- 検索結果から施設詳細へ遷移し、名称・所在地・電話番号・地図リンクを確認。ブラウザで記録されたエラーなし。
+- robots.txtはHTTP 200、`Allow: /`。
+- トップ・一覧および170施設詳細でnoindexなし、X-Robots-Tagなし。
+- 掲載170施設すべてで既存形式 `/facilities/<slug>` から末尾スラッシュ付きの同じslugへ到達し、HTTP 200と対応する施設名を確認（170/170成功）。掲載対象外の旧URLは今回の確認範囲外。
+- `/404.html` の `noindex,nofollow` 維持を確認。このファイルへの直接アクセスはHTTP 200。存在しないURLのエラー処理は今回の確認範囲外。
+
+今回保存する変更は本番用生成オプション、生成フォルダのGit除外、公開用ZIP、この公開記録のみ。認証情報は記録しない。画面・機能・施設データ・ID・slugを変更せず、mainへのマージは行わない。

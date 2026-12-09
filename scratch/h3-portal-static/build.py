@@ -20,7 +20,9 @@ def page(title,body,script=''):
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(title)} | H3 Incover Portal</title><meta name="description" content="地域・サービス種別・キーワードから介護事業所を検索。住所や電話番号などの基本情報をご案内します。"><link rel="icon" href="/assets/favicon-h3.png"><link rel="stylesheet" href="/assets/site.css">{script}</head><body>{HEADER}<main id="main">{body}</main>{FOOTER}</body></html>'''
 def write(path,text):
     p=OUT/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8')
-def main():
+def main(production=False):
+    global OUT
+    OUT=ROOT/('dist-production' if production else 'dist')
     DATA.parent.mkdir(parents=True,exist_ok=True)
     if not DATA.exists():
         with MASTER.open(encoding='utf-8-sig',newline='') as file:
@@ -64,9 +66,17 @@ def main():
     for slug,(title,*paras) in legal.items():write(Path(slug)/'index.html',page(title,'<div class="wrap section legal-page"><article class="info-panel"><h1>'+title+'</h1>'+''.join('<p>'+e(p)+'</p>' for p in paras)+'<p><a href="https://h3incover.com/">H3 Incover公式サイト</a></p></article></div>'))
     write(Path('404.html'),page('ページが見つかりません','<div class="wrap section empty"><h1>ページが見つかりません</h1><p>事業所一覧からお探しください。</p><a class="button" href="/facilities/">介護事業所を探す</a></div>'))
     # ConoHa manages directory authentication. Never package/overwrite its .htaccess.
-    write(Path('robots.txt'),'User-agent: *\nDisallow: /\n')
-    with zipfile.ZipFile(ROOT/'portal-site.zip','w',zipfile.ZIP_DEFLATED) as z:
+    if production:
+        for p in OUT.rglob('*.html'):
+            if p.name != '404.html':
+                p.write_bytes(p.read_bytes().replace(b'<meta name="robots" content="noindex,nofollow">',b''))
+    write(Path('robots.txt'),'User-agent: *\n'+('Allow: /\n' if production else 'Disallow: /\n'))
+    with zipfile.ZipFile(ROOT/('portal-site-production.zip' if production else 'portal-site.zip'),'w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(OUT.rglob('*')):
             if p.is_file():z.write(p,p.relative_to(OUT))
     print(f'Built {len(rows)} facilities; {len(list(OUT.rglob("*.html")))} HTML pages. ZIP ready.')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--production',action='store_true',help='Build public ZIP; preserve preview ZIP')
+    main(parser.parse_args().production)
