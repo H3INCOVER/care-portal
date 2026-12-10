@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "total": 1865,
+  "category_counts": {
+    "訪問サービス": 668,
+    "通所サービス": 489,
+    "居宅介護支援": 514,
+    "入居施設": 118,
+    "短期入所": 28,
+    "福祉用具": 30,
+    "その他のサービス": 18
+  },
+  "official_types": 36,
+  "master_and_extracted_csv_unchanged": true,
+  "all_1865_detail_pages_unchanged": true,
+  "region_cards_unchanged": true,
+  "changed_archive_files": [
+    "assets/search.js",
+    "assets/site.css",
+    "facilities/index.html",
+    "index.html"
+  ],
+  "html_pages_per_zip": 1871,
+  "approved_classifications": {
+    "小規模多機能型居宅介護": "その他のサービス",
+    "介護予防支援事業所": "居宅介護支援",
+    "指定介護予防支援事業所": "居宅介護支援",
+    "地域包括支援センター": "その他のサービス"
+  },
+  "browser_verification": false,
+  "deployment": false,
+  "zip_sha256": {
+    "portal-site.zip": "c83d62b2b59d2b0a363a6aea9aabdab1f2b82628f3c6db93e42d8e8af96874be",
+    "portal-site-production.zip": "d17ef79cb469f4755130a85c23df344369fc7ecbdfa837a34d2dcf0fe9012768"
+  }
+}

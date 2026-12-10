@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "facility_count": 1117,
+  "html_pages_per_zip": 1123,
+  "changed_archive_entries": {
+    "portal-site.zip": [
+      "assets/site.css",
+      "index.html"
+    ],
+    "portal-site-production.zip": [
+      "assets/site.css",
+      "index.html"
+    ]
+  },
+  "source_data_and_search_unchanged": true,
+  "all_detail_pages_and_listing_unchanged": true,
+  "home_outside_area_unchanged": true,
+  "area_order": [
+    "福岡市早良区",
+    "福岡市城南区",
+    "福岡市中央区",
+    "福岡市西区",
+    "福岡市博多区",
+    "福岡市東区",
+    "福岡市南区"
+  ],
+  "columns": {
+    "above_1000px": 3,
+    "701_to_1000px": 2,
+    "up_to_700px": 1
+  },
+  "layout": "見出しの下に自動行配置のCSS Grid。minmax(0,1fr)とカードmin-width:0で地域セクションの横はみ出し原因を解消。",
+  "browser_verification": "ユーザー実施。自動操作・サーバー起動は実施せず。",
+  "zip_sha256": {
+    "portal-site.zip": "e43983591f95cdeec7273001c18bbf1500aa08fb9fb503141700c3d326642455",
+    "portal-site-production.zip": "96428124c1cc06cb414b892adcd85c755a558f92840f4ed46029880be6f9a4f6"
+  }
+}

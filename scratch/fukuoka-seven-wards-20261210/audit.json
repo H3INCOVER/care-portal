@@ -1,0 +1,73 @@
+{
+  "status": "ユーザー承認に基づく静的版CSV修正・全7区追加・ZIP検証完了。画面確認と配備はユーザー実施。",
+  "source": "data/facilities.csv",
+  "source_sha256": "c85625108644576a9b7bbedc1cff486ee7e76229fc404c7b9c32c09bae2d6ba2",
+  "master_unchanged": true,
+  "release_267_commit": "20e93e73",
+  "existing_unchanged": 267,
+  "additions": 850,
+  "total": 1117,
+  "approved_field_changes": {
+    "ward": 116,
+    "area": 70
+  },
+  "counts": {
+    "早良区": {
+      "訪問介護": 69,
+      "居宅介護支援": 60,
+      "通所介護": 41
+    },
+    "中央区": {
+      "訪問介護": 48,
+      "居宅介護支援": 35,
+      "通所介護": 14
+    },
+    "東区": {
+      "訪問介護": 85,
+      "居宅介護支援": 75,
+      "通所介護": 60
+    },
+    "博多区": {
+      "訪問介護": 60,
+      "居宅介護支援": 47,
+      "通所介護": 36
+    },
+    "南区": {
+      "訪問介護": 81,
+      "居宅介護支援": 79,
+      "通所介護": 54
+    },
+    "城南区": {
+      "訪問介護": 46,
+      "居宅介護支援": 39,
+      "通所介護": 31
+    },
+    "西区": {
+      "訪問介護": 59,
+      "居宅介護支援": 58,
+      "通所介護": 40
+    }
+  },
+  "service_totals": {
+    "訪問介護": 448,
+    "居宅介護支援": 393,
+    "通所介護": 276
+  },
+  "checks": [
+    "24列・列順・UTF-8 BOMなし・CSV構造",
+    "公開フラグ・必須項目",
+    "ID/slug/事業所番号の重複なし",
+    "許可されたward/area以外は正式マスターと一致",
+    "既存267件のCSVと本番詳細HTMLは変更なし",
+    "1117件の詳細ページと検索JSON・7区の地域件数・種別件数",
+    "両ZIP各1123 HTMLページ・ZIP整合性・生成フォルダとの一致",
+    "検証用と本番用はrobots設定以外一致"
+  ],
+  "zip_sha256": {
+    "portal-site.zip": "7a532bec99fa8e868595547fdc49f1ed94628dd8d647a0836f004925d4a60a07",
+    "portal-site-production.zip": "709354ec3655cbbfc230979475acbc25a813b83c0edfec981cf8191e93d57312"
+  },
+  "browser_checks": false,
+  "deployment": false,
+  "external_data_collection": false
+}

@@ -1,0 +1,72 @@
+{
+  "status": "生成・静的整合性検証成功。ブラウザでの画面確認と配備は未実施。",
+  "additional_counts": {
+    "春日市": 92,
+    "大野城市": 69,
+    "太宰府市": 141,
+    "筑紫野市": 122,
+    "那珂川市": 74,
+    "糸島市": 174,
+    "古賀市": 76
+  },
+  "added": 748,
+  "existing": 1117,
+  "total": 1865,
+  "html_pages_per_zip": 1871,
+  "master_unchanged": true,
+  "existing_data_and_detail_html_unchanged": true,
+  "only_master_differences": {
+    "ward": 116,
+    "area": 70
+  },
+  "service_type_count": 36,
+  "duplicate_id_slug": false,
+  "shared_office_number_groups": 61,
+  "office_number_note": "正式マスターにある異なるサービス種別間の共通番号61組を保持。外部照合は行わず、統合・削除・補完なし。",
+  "missing_office_number_ids": [
+    "f0001818",
+    "f0001819",
+    "f0001822",
+    "f0001823",
+    "f0001824",
+    "f0001825",
+    "f0001826",
+    "f0001827",
+    "f0001828",
+    "f0001829",
+    "f0001830",
+    "f0001831",
+    "f0001832",
+    "f0001833"
+  ],
+  "missing_tel_ids": [
+    "f001539",
+    "f001546",
+    "f001549",
+    "f001550"
+  ],
+  "address_without_city_ids": [
+    "f0002734",
+    "f0002736",
+    "f0002741",
+    "f0002751",
+    "f0002754",
+    "f0002760",
+    "f0002770",
+    "f0002779",
+    "f0002788",
+    "f0002794",
+    "f0002819",
+    "f0002821",
+    "f0002839",
+    "f0002865",
+    "f0002875",
+    "f0002990",
+    "f0003026"
+  ],
+  "data_note": "areaは市町村名を含む町名と町名のみの形式が混在。元情報を維持し、UI分類にはcity/wardを使用。電話空欄4件、事業所番号空欄14件、住所の市名省略17件は正式マスターのまま。",
+  "zip_sha256": {
+    "portal-site.zip": "6296997458f53dc6c9da240db1cf437800abb47b7ca14937d9364c79505b1651",
+    "portal-site-production.zip": "120869be02d5839e43122a5a6ba55b1e70426da9bc64a09c8416262ffd6f1ac6"
+  }
+}
