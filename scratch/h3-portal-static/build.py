@@ -13,8 +13,8 @@ def e(s): return html.escape(str(s or ''),quote=True)
 def link(f): return '/facilities/'+f['slug']+'/'
 def card(f):
     return f'''<article class="card"><div class="card-top"><span class="service-icon" aria-hidden="true">⌂</span><span class="badge">{e(f['type'])}</span></div><p class="eyebrow muted">{e(f['area'])}</p><h3><a href="{link(f)}">{e(f['name'])}</a></h3><p class="address">{e(f['address'])}</p><div class="card-bottom"><span>{e(f['tel'] or '電話番号未掲載')}</span><a class="detail-link" href="{link(f)}">詳細を見る</a></div></article>'''
-CITY_READINGS={'糸島市':'いとしまし','大野城市':'おおのじょうし','春日市':'かすがし','古賀市':'こがし','太宰府市':'だざいふし','筑紫野市':'ちくしのし','那珂川市':'なかがわし','福岡市':'ふくおかし'}
-WARD_READINGS={'早良区':'さわらく','城南区':'じょうなんく','中央区':'ちゅうおうく','西区':'にしく','博多区':'はかたく','東区':'ひがしく','南区':'みなみく'}
+CITY_READINGS={'朝倉市':'あさくらし','小郡市':'おごおりし','北九州市':'きたきゅうしゅうし','久留米市':'くるめし','糸島市':'いとしまし','大野城市':'おおのじょうし','春日市':'かすがし','古賀市':'こがし','太宰府市':'だざいふし','筑紫野市':'ちくしのし','那珂川市':'なかがわし','福岡市':'ふくおかし'}
+WARD_READINGS={'小倉北区':'こくらきたく','小倉南区':'こくらみなみく','戸畑区':'とばたく','門司区':'もじく','八幡西区':'やはたにしく','八幡東区':'やはたひがしく','若松区':'わかまつく','早良区':'さわらく','城南区':'じょうなんく','中央区':'ちゅうおうく','西区':'にしく','博多区':'はかたく','東区':'ひがしく','南区':'みなみく'}
 def cities_for(rows): return sorted({f['city'] for f in rows},key=lambda city:CITY_READINGS.get(city,city))
 def safe_json(value): return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 def form(rows, detailed=False):

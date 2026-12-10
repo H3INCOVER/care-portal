@@ -1,0 +1,64 @@
+{
+  "status": "4市追加・承認済み分類追加・生成物検証完了。画面確認・配備は未実施。",
+  "additions": {
+    "北九州市": 292,
+    "久留米市": 710,
+    "朝倉市": 87,
+    "小郡市": 86
+  },
+  "added": 1175,
+  "existing": 1865,
+  "total": 3040,
+  "html_pages_per_zip": 3046,
+  "existing_data_and_detail_html_unchanged": true,
+  "master_unchanged": true,
+  "approved_master_differences_preserved": {
+    "ward": 116,
+    "area": 70
+  },
+  "duplicate_id_slug": false,
+  "added_records_exactly_match_master": true,
+  "css_js_images_unchanged": true,
+  "category_counts": {
+    "訪問サービス": 1228,
+    "通所サービス": 686,
+    "居宅介護支援": 637,
+    "入居施設": 243,
+    "短期入所": 79,
+    "福祉用具": 97,
+    "その他のサービス": 70
+  },
+  "official_types": 38,
+  "approved_new_types": {
+    "看護小規模多機能型居宅介護": "その他のサービス",
+    "看護小規模多機能型居宅介護（複合型サービス）": "その他のサービス"
+  },
+  "city_order": [
+    "朝倉市",
+    "糸島市",
+    "大野城市",
+    "小郡市",
+    "春日市",
+    "北九州市",
+    "久留米市",
+    "古賀市",
+    "太宰府市",
+    "筑紫野市",
+    "那珂川市",
+    "福岡市"
+  ],
+  "kitakyushu_ward_counts": {
+    "門司区": 27,
+    "若松区": 18,
+    "戸畑区": 18,
+    "小倉北区": 72,
+    "小倉南区": 66,
+    "八幡東区": 19,
+    "八幡西区": 72
+  },
+  "notes": "小郡市2件の市名省略住所は元のまま。異種サービス間の共通事業所番号118組を保持。外部照合・補完・統合なし。",
+  "zip_sha256": {
+    "portal-site.zip": "5aebadfd44db461c33e17e2c20fbbbc914193edbcca262176f14aeacabe88874",
+    "portal-site-production.zip": "ef48f22a0a8fbf03c4b7bd6fdd80d3bd3e01e1031a5b63591e85243d6edf4b05"
+  }
+}
